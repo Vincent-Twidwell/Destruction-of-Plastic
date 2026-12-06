@@ -7,11 +7,7 @@ import '../widgets/saved_card.dart';
 import '../Storage/code_storage.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({
-    super.key,
-    this.onScanCard,
-    this.onOpenCard,
-  });
+  const HomeScreen({super.key, this.onScanCard, this.onOpenCard});
 
   final VoidCallback? onScanCard;
   final VoidCallback? onOpenCard;
@@ -41,16 +37,15 @@ class HomeScreen extends StatelessWidget {
             Text(
               'Your card portfolio',
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: AppTheme.nearBlack,
-                  ),
+                fontWeight: FontWeight.w800,
+                color: AppTheme.black,
+              ),
             ),
             const SizedBox(height: 6),
             Text(
               'Open your saved card or scan a new one.',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.black54,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: Colors.black54),
             ),
             const SizedBox(height: 22),
             SavedCard(
@@ -61,20 +56,26 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 26),
             FilledButton.icon(
               key: const Key('scanCardButton'),
-              onPressed:  () 
-              async { 
+              style: FilledButton.styleFrom(
+                backgroundColor: AppTheme.hendrixOrange,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () async {
                 onScanCard?.call();
                 String data;
                 String type;
-                (data, type) = await scanner.getBarcodeInfoFromScan(context); 
-                
-                if (data.isEmpty){
+                (data, type) = await scanner.getBarcodeInfoFromScan(context);
+
+                if (data.isEmpty) {
                   return;
                 }
-                final newCard = CodeStorage(code: data, id: 000000, name: "Hendrix Card"); //ID = 000000 until we get the card info for it 
+                final newCard = CodeStorage(
+                  code: data,
+                  id: 000000,
+                  name: "Hendrix Card",
+                ); //ID = 000000 until we get the card info for it
                 final database = CodeDatabase();
                 await database.insertCode(newCard);
-
 
                 //insert into db however you want, name cannot be gotten from bar though
               },

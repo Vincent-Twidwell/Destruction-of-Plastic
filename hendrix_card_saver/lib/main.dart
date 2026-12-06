@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/home_screen.dart';
 import 'theme/app_theme.dart';
+
 void main() {
   runApp(const HendrixCardSaverApp());
 }
@@ -14,7 +15,7 @@ class HendrixCardSaverApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Card Saver App',
-      theme: AppTheme.lightTheme,
+      theme: AppTheme.cardsaverTheme,
       home: const HomeScreen(),
     );
   }

@@ -17,58 +17,28 @@ class SavedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      clipBehavior: Clip.antiAlias,
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      color: AppTheme.black,
       child: InkWell(
         key: const Key('savedCard'),
         onTap: onTap,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(22),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [AppTheme.nearBlack, Color(0xFF303030)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(9),
-                    decoration: BoxDecoration(
-                      color: AppTheme.hendrixOrange,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      Icons.school_outlined,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const Spacer(),
-                  const Icon(Icons.chevron_right, color: Colors.white70),
-                ],
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Icon(
+                  Icons.credit_card,
+                  color: AppTheme.hendrixOrange,
+                  size: 18,
+                ),
               ),
-              const SizedBox(height: 34),
+              const SizedBox(height: 8),
+              Text(studentName, style: const TextStyle(color: Colors.white)),
               Text(
-                studentName,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                    ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                'Student ID  $studentId',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.white70,
-                    ),
+                'Student ID: $studentId',
+                style: const TextStyle(color: Colors.white),
               ),
             ],
           ),
